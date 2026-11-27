@@ -3,9 +3,14 @@ import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code, Briefcase, G
 import "./myportfolio.css";
 import { toast } from "react-toastify";
 import emailjs from '@emailjs/browser';
-import CursorFollower from '../CursorFollower/CursorFollower';
-import FunFacts from '../FunFacts/FunFacts';
+import PersonalProjects from '../PersonalProjects/PersonalProjects';
 import PersonalChatbot from '../Personalchatbot/Personalchatbot';
+import ShapeGridBackground from '../Effects/ShapeGridBackground';
+import CursorEffect from '../Effects/CursorEffect';
+import ClickSpark from '../Effects/ClickSpark';
+import { Spotlight, ScrollReveal, ScrollProgress, BlurText } from '../Effects/Helpers';
+import { experienceLabel } from '../utils/experience';
+import '../theme/theme.css';
 
 
 const MyPortfolio = () => {
@@ -138,9 +143,20 @@ const MyPortfolio = () => {
 
   const experiences = [
     {
+      company: 'Azul Arc',
+      role: 'Software Developer',
+      period: 'July 2026 – Present',
+      location: 'Mumbai, Maharashtra',
+      achievements: [
+        'Building and shipping new features on CaseHub, a live production product, within its established architecture and standards',
+        'Diagnosing and fixing bugs across the platform, keeping the product stable and reliable for everyday users',
+        'Owning ongoing enhancements and refinements, and verifying changes on staging against acceptance criteria before they reach release'
+      ]
+    },
+    {
       company: 'Paramaya Technology Services Pvt Ltd',
       role: 'Software Engineer 1',
-      period: 'September 2024 – Present',
+      period: 'September 2024 – June 2026',
       location: 'Nagpur, Maharashtra',
       achievements: [
         'Developed a React TypeScript website from scratch, designing the entire component architecture',
@@ -212,7 +228,12 @@ const MyPortfolio = () => {
   return (
     <div className="portfolio">
 
-        <CursorFollower />
+        <ShapeGridBackground />
+        <CursorEffect />
+        <ClickSpark />
+        <Spotlight />
+        <ScrollReveal />
+        <ScrollProgress />
 
       {/* Navigation */}
       <nav className="navbar">
@@ -245,13 +266,19 @@ const MyPortfolio = () => {
         </div>
         <div className="hero-content">
           <div className="hero-text">
-            <div className="hero-greeting">Hi, I'm</div>
-            <h1 className="hero-name">Sanket Fulzele</h1>
+            <div className="hero-chip">
+              <span className="hero-chip-dot"></span>
+              <span className="shiny">Hi, I'm — based in Nagpur, India</span>
+            </div>
+            <h1 className="hero-name">
+              <BlurText text="Sanket" />
+              <BlurText text="Fulzele" className="hero-name-accent" delay={0.2} />
+            </h1>
             <div className="hero-title">
               <span className="typing-text">Front-End Developer</span>
             </div>
             <p className="hero-description">
-              4+ years of experience crafting exceptional web applications with React, Next.js, and modern technologies
+              {experienceLabel()} years of experience crafting exceptional web applications with React, Next.js, and modern technologies
             </p>
             <div className="hero-buttons">
               <a href="#projects" className="btn btn-primary">
@@ -265,10 +292,20 @@ const MyPortfolio = () => {
             </div>
           </div>
         </div>
-        <div className="scroll-indicator">
-          <div className="mouse"></div>
-        </div>
       </section>
+
+      {/* Skills marquee */}
+      <div className="skills-marquee" aria-hidden="true">
+        <div className="mq-track">
+          {[0, 1].map((n) => (
+            <div key={n} style={{ display: 'flex' }}>
+              {skills.map((skill) => (
+                <span key={`${n}-${skill}`} className="mq-item">{skill}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* About Section */}
       <section id="about" className="about">
@@ -280,7 +317,7 @@ const MyPortfolio = () => {
           <div className="about-content">
             <div className="about-text">
               <p>
-                Front-End Developer with 3+ years of experience in designing, developing, and optimizing responsive web applications.
+                Front-End Developer with {experienceLabel()} years of experience in designing, developing, and optimizing responsive web applications.
                 Proficient in React.js, Next.js, PWA, Redux, and modern front-end technologies.
               </p>
               <p>
@@ -330,6 +367,7 @@ const MyPortfolio = () => {
                   <div className="timeline-header">
                     <div>
                       <h3 className="timeline-company">{exp.company}</h3>
+                      {exp.period.includes('Present') && <span className="timeline-current"><i></i>Current</span>}
                       <div className="timeline-role">{exp.role}</div>
                     </div>
                     <div className="timeline-period">{exp.period}</div>
@@ -460,8 +498,8 @@ const MyPortfolio = () => {
 
 
 
-   {/* FunFacts Section */}
-      <FunFacts/>
+      {/* Personal Projects / Websites Section */}
+      <PersonalProjects />
 
       {/* Footer */}
       <footer className="footer">

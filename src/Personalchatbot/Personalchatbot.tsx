@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Bot, User, Minimize2, Sparkles } from 'lucide-react';
 import './personalchatbot.css';
+import { experienceLabel } from '../utils/experience';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Message {
@@ -88,14 +89,14 @@ Always vary the tone, wording, and emoji. Never repeat the same deflection twice
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 💼 PROFESSIONAL SUMMARY
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-React.js Developer with 4+ years of experience building responsive, high-performance web applications.
+React.js Developer with ${experienceLabel()} years of experience building responsive, high-performance web applications.
 Expert in React.js, Next.js, TypeScript, Redux, and performance optimization (useMemo, React.memo, lazy loading).
 Delivered results across logistics, HR, compliance, and e-commerce — improved load times by up to 40%, reduced onboarding time by 60%, and boosted Lighthouse scores by 30%.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏆 WHY HIRE SANKET?  ← use this section for "why should we hire" questions
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-• 4+ years of React.js expertise with real, measurable impact across multiple industries.
+• ${experienceLabel()} years of React.js expertise with real, measurable impact across multiple industries.
 • Architected full apps from scratch — not just a feature developer.
 • Strong in performance: improved load times by 40%, Lighthouse scores by 30%.
 • Delivered enterprise-grade projects: DSP Mutual Fund HRMS, Grant Thornton CMS, logistics platforms.
