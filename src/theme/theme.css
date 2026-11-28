@@ -63,9 +63,7 @@ body { font-family: var(--serif); background: var(--bg-dark); -webkit-font-smoot
 
 .portfolio .hero-name { font-family: var(--serif); font-weight: 800; font-size: clamp(3rem, 8.5vw, 7rem); line-height: 1; letter-spacing: -0.045em;
   background: none; -webkit-text-fill-color: initial; color: #fff; margin-bottom: 1.5rem; animation: none; }
-.portfolio .hero-name-accent { font-style: normal; }
-.portfolio .hero-name-accent .bt-word { background: linear-gradient(120deg, #c7d2fe, #a78bfa 45%, #f0abfc 90%); background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.08em; animation: btIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards, gradMove 6s ease-in-out 1.2s infinite alternate; }
+.portfolio .hero-name-accent { font-style: normal; background: none; -webkit-text-fill-color: initial; animation: none; }
 @keyframes gradMove { to { background-position: 100% 0; } }
 .bt-word { display: inline-block; opacity: 0; animation: btIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 @keyframes btIn { from { opacity: 0; filter: blur(14px); transform: translateY(40px); } to { opacity: 1; filter: blur(0); transform: none; } }
@@ -154,3 +152,28 @@ body { font-family: var(--serif); background: var(--bg-dark); -webkit-font-smoot
   border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   color: #6ee7b7; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); }
 .portfolio .timeline-current i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2); }
+
+/* ---------- Glyph Lottery (name) ---------- */
+.gl-root { display: inline-block; white-space: nowrap; }
+.gl-cell { position: relative; display: inline-block; height: 1.2em; line-height: 1.2; overflow: hidden; vertical-align: top; margin-block: -0.1em; }
+.gl-sizer { visibility: hidden; }
+.gl-reel { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; will-change: transform;
+  animation: glSpin var(--d, 1s) cubic-bezier(0.16, 1, 0.3, 1) var(--dl, 0ms) both; }
+.gl-reel > span { display: block; height: 1.2em; line-height: 1.2; text-align: center; }
+.gl-g { color: #818cf8; opacity: 0.85; font-weight: 600; }
+.gl-final { color: var(--c, inherit); }
+@keyframes glSpin { from { transform: translateY(0); } to { transform: translateY(var(--end)); } }
+
+/* ---------- Luminous Type (description) ---------- */
+.lum-word { display: inline-block; white-space: nowrap; }
+.lum-char { display: inline-block; animation: lumIn 0.9s ease-out both; }
+@keyframes lumIn {
+  0% { opacity: 0; color: #fff; text-shadow: 0 0 0 transparent; }
+  8% { opacity: 1; color: #fff; text-shadow: 0 0 16px rgba(165, 180, 252, 0.95), 0 0 34px rgba(129, 140, 248, 0.7); }
+  100% { opacity: 1; color: var(--text-gray); text-shadow: 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .gl-reel, .lum-char { animation: none !important; } }
+
+/* Logo image in the nav */
+.portfolio .nav-logo { display: inline-flex; align-items: center; background: none; -webkit-text-fill-color: initial; }
+.portfolio .nav-logo img { width: 34px; height: 34px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 18px rgba(99, 102, 241, 0.35); }

@@ -33,6 +33,7 @@ const ShapeGridBackground = ({
       for (let x = 0; x <= w; x += cell) for (let y = 0; y <= h; y += cell) gctx.fillRect(x - 1, y - 1, 3, 3)
     }
     const paintBase = () => {
+      if (!grid.width || !grid.height) return
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.drawImage(grid, 0, 0)
@@ -42,6 +43,7 @@ const ShapeGridBackground = ({
       dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       w = window.innerWidth
       h = window.innerHeight
+      if (!w || !h) return
       canvas.width = w * dpr
       canvas.height = h * dpr
       canvas.style.width = w + 'px'
@@ -55,8 +57,8 @@ const ShapeGridBackground = ({
       paintBase()
       const moving = m.on && now - m.last < 1200
       if (m.on) {
-        m.sx += (m.x - m.sx) * 0.18
-        m.sy += (m.y - m.sy) * 0.18
+        m.sx += (m.x - m.sx) * 0.12
+        m.sy += (m.y - m.sy) * 0.12
         const g = ctx.createRadialGradient(m.sx, m.sy, 0, m.sx, m.sy, 280)
         g.addColorStop(0, `rgba(${hover},0.14)`)
         g.addColorStop(1, `rgba(${hover},0)`)

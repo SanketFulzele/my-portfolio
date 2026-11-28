@@ -8,7 +8,8 @@ import PersonalChatbot from '../Personalchatbot/Personalchatbot';
 import ShapeGridBackground from '../Effects/ShapeGridBackground';
 import CursorEffect from '../Effects/CursorEffect';
 import ClickSpark from '../Effects/ClickSpark';
-import { Spotlight, ScrollReveal, ScrollProgress, BlurText } from '../Effects/Helpers';
+import { Spotlight, ScrollReveal, ScrollProgress } from '../Effects/Helpers';
+import { GlyphLottery, LuminousType } from '../Effects/TextEffects';
 import { experienceLabel } from '../utils/experience';
 import '../theme/theme.css';
 
@@ -238,7 +239,7 @@ const MyPortfolio = () => {
       {/* Navigation */}
       <nav className="navbar">
         <div className="nav-container">
-          <div className="nav-logo">SF</div>
+          <div className="nav-logo"><img src="/logo.png" alt="Sanket Fulzele" /></div>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -271,14 +272,14 @@ const MyPortfolio = () => {
               <span className="shiny">Hi, I'm — based in Nagpur, India</span>
             </div>
             <h1 className="hero-name">
-              <BlurText text="Sanket" />
-              <BlurText text="Fulzele" className="hero-name-accent" delay={0.2} />
+              <GlyphLottery text="Sanket" delay={100} />{' '}
+              <GlyphLottery text="Fulzele" className="hero-name-accent" delay={350} colors={['#c7d2fe', '#a78bfa', '#f0abfc']} />
             </h1>
             <div className="hero-title">
-              <span className="typing-text">Front-End Developer</span>
+              <span className="typing-text">Full Stack Developer</span>
             </div>
             <p className="hero-description">
-              {experienceLabel()} years of experience crafting exceptional web applications with React, Next.js, and modern technologies
+              <LuminousType text={`${experienceLabel()} years of experience crafting exceptional web applications with React, Next.js, and modern technologies`} delay={1500} />
             </p>
             <div className="hero-buttons">
               <a href="#projects" className="btn btn-primary">
@@ -317,7 +318,7 @@ const MyPortfolio = () => {
           <div className="about-content">
             <div className="about-text">
               <p>
-                Front-End Developer with {experienceLabel()} years of experience in designing, developing, and optimizing responsive web applications.
+                Full Stack Developer with {experienceLabel()} years of experience in designing, developing, and optimizing responsive web applications.
                 Proficient in React.js, Next.js, PWA, Redux, and modern front-end technologies.
               </p>
               <p>

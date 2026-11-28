@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, Globe } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import personalProjects from './personalProjectsData'
 import './personalprojects.css'
 
@@ -33,7 +33,16 @@ const PersonalProjects = () => {
               aria-label={`Open ${site.name} (opens in a new tab)`}
             >
               <div className="pp-card-top">
-                <span className="pp-icon"><Globe size={22} /></span>
+                <span
+                  className={`pp-icon ${site.logo ? 'pp-icon-img' : ''}`}
+                  style={!site.logo && site.badge ? { background: `linear-gradient(135deg, ${site.badge.from}, ${site.badge.to})` } : undefined}
+                >
+                  {site.logo ? (
+                    <img src={site.logo} alt={`${site.name} logo`} />
+                  ) : (
+                    <span className="pp-badge-text">{site.badge ? site.badge.text : site.name.charAt(0)}</span>
+                  )}
+                </span>
                 {site.tag && <span className="pp-tag">{site.tag}</span>}
               </div>
               <h3 className="pp-name">{site.name}</h3>
