@@ -16,6 +16,8 @@ const siteUrlPlugin = {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Only env vars starting with these prefixes are exposed to browser code.
+  envPrefix: ['VITE_', 'GEMINI_'],
   plugins: [
     siteUrlPlugin,
     react({
