@@ -1076,3 +1076,181 @@ html {
     transform: rotate(360deg);
   }
 }
+
+
+/* Navbar resume link */
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.nav-resume:hover { background: var(--primary); }
+.hero-buttons { flex-wrap: wrap; }
+
+/* ---------- About ---------- */
+.about-content { grid-template-columns: 1.25fr 1fr; gap: 3.5rem; align-items: stretch; }
+.about-text .about-lead {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+}
+.about-focus { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 2rem; }
+.about-focus-tag {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #c7d2fe;
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+.about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.about-stat { padding: 1.25rem 1.1rem; text-align: left; transition: transform 0.3s, border-color 0.3s; }
+.about-stat:hover { transform: translateY(-4px); border-color: rgba(129, 140, 248, 0.5); }
+.about-stat strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #c7d2fe, var(--secondary) 60%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.about-stat span { display: block; margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.35; color: var(--text-gray); }
+
+.about-profile { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; align-self: start; position: relative; overflow: hidden; }
+.about-profile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+}
+.about-profile-top { display: flex; align-items: center; gap: 1rem; }
+.about-avatar {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  padding: 8px;
+  object-fit: contain;
+  background: rgba(129, 140, 248, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+}
+.about-profile-top h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.about-profile-top p { color: var(--text-gray); font-size: 0.95rem; margin: 0.15rem 0 0; }
+.about-now {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: #c7d2fe;
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+.about-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.about-links li > a, .about-links li:not(:has(a)) {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.7rem; margin: 0 -0.7rem;
+  border-radius: 14px;
+  color: inherit; text-decoration: none;
+  transition: background 0.25s;
+}
+.about-links li > a:hover { background: rgba(129, 140, 248, 0.08); }
+.about-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  color: var(--primary);
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.22);
+}
+.about-links small { display: block; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-gray); }
+.about-links li div > span { display: block; font-weight: 600; font-size: 0.98rem; word-break: break-word; }
+
+/* ---------- Skills (editorial rows) ---------- */
+.skills-list { border-top: 1px solid var(--line); }
+.skills-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) 1.6fr;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2.5rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.35s;
+}
+.skills-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: -1px;
+  height: 1px; width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.5s ease;
+}
+.skills-row:hover { background: linear-gradient(90deg, rgba(129, 140, 248, 0.07), transparent 70%); }
+.skills-row:hover::before { width: 100%; }
+.skills-row-info { display: flex; gap: 1.25rem; align-items: flex-start; }
+.skills-row-num {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-top: 0.45rem;
+  color: var(--primary);
+  opacity: 0.8;
+}
+.skills-row-info h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  color: var(--text-light);
+}
+.skills-row-info p { margin: 0; color: var(--text-gray); line-height: 1.6; max-width: 30ch; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 0.7rem; padding-top: 0.2rem; }
+.skill-chip {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #dbe1ff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  transition: all 0.25s;
+}
+.skill-chip:hover {
+  transform: translateY(-3px);
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 900px) {
+  .skills-row { grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 0.5rem; }
+  .skills-row-info p { max-width: none; }
+}
+@media (max-width: 560px) {
+  .about-stats { grid-template-columns: 1fr; }
+  .about-profile { padding: 1.5rem; }
+}

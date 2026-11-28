@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Cards get a pointer-following glow (React Bits "Spotlight Card").
-const SPOT = '.project-card,.pp-card,.timeline-content,.skill-card,.contact-form,.social-link,.hero-stat'
+const SPOT = '.project-card,.pp-card,.timeline-content,.skill-card,.about-profile,.about-stat,.contact-form,.social-link,.hero-stat'
 export const Spotlight = () => {
   useEffect(() => {
     const onMove = (e) => {
@@ -18,7 +18,7 @@ export const Spotlight = () => {
 }
 
 // Fade/slide elements in as they scroll into view (React Bits "Animated Content").
-const REVEAL = '.section-header,.about-text,.skill-card,.timeline-item,.project-card,.pp-card,.contact-content,.hero-stat'
+const REVEAL = '.section-header,.about-text,.about-profile,.skills-row,.skill-card,.timeline-item,.project-card,.pp-card,.contact-content,.hero-stat'
 export const ScrollReveal = () => {
   useEffect(() => {
     const els = [...document.querySelectorAll(REVEAL)]

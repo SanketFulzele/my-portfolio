@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code, Briefcase, GraduationCap, Rocket, Menu, X, Send } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code, Briefcase, GraduationCap, Rocket, Menu, X, Send, Download, Layers, Server, Cloud } from 'lucide-react';
 import "./myportfolio.css";
 import { toast } from "react-toastify";
 import emailjs from '@emailjs/browser';
@@ -30,7 +30,7 @@ const MyPortfolio = () => {
     const handleScroll = () => {
       // setScrollY(window.scrollY);
 
-      const sections = ['home', 'about', 'experience', 'projects', 'contact'];
+      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -142,6 +142,29 @@ const MyPortfolio = () => {
     'Tailwind CSS', 'Bootstrap', 'HTML/CSS', 'PWA', 'REST API', 'Git'
   ];
 
+  const skillCategories = [
+    {
+      title: 'Frontend',
+      blurb: 'Fast, responsive interfaces that stay easy to maintain.',
+      icon: Layers,
+      items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Redux', 'HTML/CSS', 'Tailwind CSS', 'Bootstrap', 'PWA']
+    },
+    {
+      title: 'Backend & Integration',
+      blurb: 'Connecting UIs to APIs and real-time services.',
+      icon: Server,
+      items: ['REST APIs', 'Socket (real-time)', 'MERN stack', 'Chatbot integration']
+    },
+    {
+      title: 'Cloud, Tools & Practices',
+      blurb: 'Shipping, scaling and keeping things quick.',
+      icon: Cloud,
+      items: ['AWS', 'CI/CD', 'Git', 'Performance optimization', 'SEO', 'Responsive design']
+    }
+  ];
+
+  const RESUME_URL = '/Sanket_Fulzele_Resume.pdf';
+
   const experiences = [
     {
       company: 'Azul Arc',
@@ -244,7 +267,7 @@ const MyPortfolio = () => {
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
-            {['home', 'about', 'experience', 'projects', 'contact'].map(section => (
+            {['home', 'about', 'skills', 'experience', 'projects', 'contact'].map(section => (
               <a
                 key={section}
                 href={`#${section}`}
@@ -254,6 +277,10 @@ const MyPortfolio = () => {
                 {section.charAt(0).toUpperCase() + section.slice(1)}
               </a>
             ))}
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="nav-resume">
+              <Download size={16} />
+              Resume
+            </a>
           </div>
         </div>
       </nav>
@@ -290,6 +317,10 @@ const MyPortfolio = () => {
                 <Mail size={20} />
                 Get in Touch
               </a>
+              <a href={RESUME_URL} download="Sanket_Fulzele_Resume.pdf" className="btn btn-secondary">
+                <Download size={20} />
+                Resume
+              </a>
             </div>
           </div>
         </div>
@@ -317,38 +348,95 @@ const MyPortfolio = () => {
           </div>
           <div className="about-content">
             <div className="about-text">
-              <p>
-                Full Stack Developer with {experienceLabel()} years of experience in designing, developing, and optimizing responsive web applications.
-                Proficient in React.js, Next.js, PWA, Redux, and modern front-end technologies.
+              <p className="about-lead">
+                Full Stack Developer with {experienceLabel()} years of experience designing, building and optimizing
+                fast, responsive web applications.
               </p>
               <p>
-                Skilled in performance optimization, scalability, responsive design, and SEO optimization, with strong expertise
-                in integrating REST APIs and deploying applications using CI/CD pipelines. Proven ability to write clean,
-                maintainable code and collaborate with cross-functional teams.
+                I work mostly with React.js, Next.js, PWA and Redux, and I care about performance, scalability and SEO.
+                I enjoy integrating REST APIs, shipping through CI/CD pipelines, and writing clean, maintainable code
+                alongside cross-functional teams.
               </p>
-              <div className="contact-info">
-                <div className="info-item">
-                  <MapPin size={20} />
-                  <span>Nagpur, Maharashtra</span>
+              <div className="about-focus">
+                {['Performance', 'Scalability', 'Responsive design', 'SEO', 'Clean code'].map((f) => (
+                  <span key={f} className="about-focus-tag">{f}</span>
+                ))}
+              </div>
+              <div className="about-stats">
+                <div className="about-stat">
+                  <strong>{experienceLabel()}</strong>
+                  <span>Years of experience</span>
                 </div>
-                <div className="info-item">
-                  <Mail size={20} />
-                  <span>sanketfulzelek6@gmail.com</span>
+                <div className="about-stat">
+                  <strong>30%</strong>
+                  <span>Faster sites after redesign</span>
                 </div>
-                <div className="info-item">
-                  <Phone size={20} />
-                  <span>8381001406</span>
+                <div className="about-stat">
+                  <strong>35%</strong>
+                  <span>Less operational downtime</span>
                 </div>
               </div>
             </div>
-            <div className="skills-grid">
-              {skills.map((skill, index) => (
-                <div key={index} className="skill-card" style={{ animationDelay: `${index * 0.1}s` }}>
-                  <Code size={20} />
-                  <span>{skill}</span>
+
+            <aside className="about-profile">
+              <div className="about-profile-top">
+                <img src="/logo.png" alt="" className="about-avatar" />
+                <div>
+                  <h3>Sanket Fulzele</h3>
+                  <p>Full Stack Developer</p>
                 </div>
-              ))}
-            </div>
+              </div>
+              <div className="about-now">
+                <span className="hero-chip-dot"></span>
+                Building CaseHub at Azul Arc
+              </div>
+              <ul className="about-links">
+                <li>
+                  <span className="about-icon"><MapPin size={18} /></span>
+                  <div><small>Location</small><span>Nagpur, Maharashtra</span></div>
+                </li>
+                <li>
+                  <a href="mailto:sanketfulzelek6@gmail.com">
+                    <span className="about-icon"><Mail size={18} /></span>
+                    <div><small>Email</small><span>sanketfulzelek6@gmail.com</span></div>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+918381001406">
+                    <span className="about-icon"><Phone size={18} /></span>
+                    <div><small>Phone</small><span>8381001406</span></div>
+                  </a>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="skills">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">Skills</h2>
+            <div className="title-underline"></div>
+          </div>
+          <div className="skills-list">
+            {skillCategories.map((cat, index) => (
+              <div key={cat.title} className="skills-row">
+                <div className="skills-row-info">
+                  <span className="skills-row-num">{`0${index + 1}`}</span>
+                  <div>
+                    <h3>{cat.title}</h3>
+                    <p>{cat.blurb}</p>
+                  </div>
+                </div>
+                <div className="skill-chips">
+                  {cat.items.map((item) => (
+                    <span key={item} className="skill-chip">{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
